@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modo Noite com Estrelas</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 200vh; /* deixa a página longa pra testar rolagem */
+    background: #ffdde1; /* fundo claro padrão */
+    transition: background 1s ease;
+  }
+
+  /* Botão do modo noite */
+  #toggleNight {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    background: #ff69b4;
+    color: white;
+    border: none;
+    font-size: 1rem;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+    transition: 0.3s;
+    z-index: 999;
+  }
+
+  #toggleNight:hover {
+    transform: scale(1.1);
+    background: #ff85c1;
+  }
+
+  /* Fundo noturno */
+  .night {
+    background: radial-gradient(circle at bottom, #000010 0%, #000000 100%);
+  }
+
+  /* Estrelas */
+  .star {
+    position: fixed;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle 2s infinite ease-in-out;
+    z-index: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+
+  /* Conteúdo de teste */
+  .conteudo {
+    padding: 80px 20px;
+    font-family: 'Dancing Script', cursive;
+    color: #5a005a;
+    text-align: center;
+    font-size: 1.6em;
+  }
+</style>
+</head>
+<body>
+  <button id="toggleNight">🌙 Modo Noite</button>
+
+  <div class="conteudo">
+    <p>Role a página e veja o céu estrelado ser vc quiser é claro🌟</p
+    <p></p>
+  </div>
+  <script>
+    const btn = document.getElementById("toggleNight");
+    let night = false;
+    let stars = [];
+
+    btn.addEventListener("click", () => {
+      night = !night;
+      document.body.classList.toggle("night", night);
+      btn.textContent = night ? "☀️ Modo Dia" : "🌙 Modo Noite";
+
+      if (night) {
+        createStars(100);
+      } else {
+        removeStars();
+      }
+    });
+
+    function createStars(count) {
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+        star.style.width = star.style.height = Math.random() * 3 + "px";
+        star.style.top = Math.random() * 100 + "vh";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.animationDelay = Math.random() * 2 + "s";
+        document.body.appendChild(star);
+        stars.push(star);
+      }
+    }
+
+    function removeStars() {
+      stars.forEach(star => star.remove());
+      stars = [];
+    }
+  </script>
+</body>
+</html>
+  
+<!-- Player Vocaroo com símbolo de música -->
+<div style="margin: 40px auto; text-align: center;">
+  <div style="font-size: 24px; color: #ff1493; margin-bottom: 5px;">
+    🎵 Música
+  </div>
+  <iframe 
+      width="200" 
+      height="40" 
+      src="https://voca.ro/embed/17yXr9V9i3im?autoplay=0" 
+      frameborder="0" 
+      allow="autoplay">
+  </iframe>
+</div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Jeito de Amar</title>
+    
+    <!-- ===== Fonte personalizada ===== -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== Geral ===== */
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #ffe6f0 url('https://i.postimg.cc/gjTCKpxp/bcff4b224eaf8eb9c464f9435b4e9ef4.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #3a003a;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            color: #ff1493;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===== Linha do tempo ===== */
+        .timeline {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #ff1493;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            color: #2a002a;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(3px);
+        }
+
+        .timeline-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 20, 147, 0.5);
+        }
+
+        /* ===== Mini-Caixas ===== */
+        .mini-poem {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid #ff1493;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 10px;
+            width: calc(25% - 20px);
+            display: inline-block;
+            vertical-align: top;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1em;
+            color: #3a003a;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        .mini-poem p {
+            margin: 5px 0;
+        }
+
+        .mini-poem .heart {
+            position: absolute;
+            font-size: 1em;
+            color: #ff1493;
+            pointer-events: none;
+            animation: floatMini 3s linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes floatMini {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .mini-poem { width: calc(50% - 20px); }
+        }
+
+        /* ===== Texto de amor ===== */
+        .love-message {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            font-size: 1.2em;
+            color: #3a003a;
+            text-align: left;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+            backdrop-filter: blur(3px);
+        }
+
+        .love-message h2 {
+            color: #ff1493;
+            margin-bottom: 20px;
+        }
+
+        /* ===== Música ===== */
+        .song-lyrics {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 40px 0;
+            font-size: 1.1em;
+            color: #3a003a;
+            text-align: left;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+            backdrop-filter: blur(3px);
+        }
+
+        .song-lyrics h3 {
+            color: #ff1493;
+            margin-bottom: 20px;
+        }
+
+        .song-lyrics p { margin: 10px 0; }
+
+        /* ===== Galeria de fotos ===== */
+        .top-gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .photo-box {
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            border: 3px solid #ff1493;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: transform 0.4s, box-shadow 0.4s, filter 0.4s;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        .photo-box:nth-child(1) { animation-delay: 0s; }
+        .photo-box:nth-child(2) { animation-delay: 0.2s; }
+        .photo-box:nth-child(3) { animation-delay: 0.4s; }
+        .photo-box:nth-child(4) { animation-delay: 0.6s; }
+
+        .photo-box:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 0 25px #ff1493;
+            filter: brightness(1.2);
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        @media (max-width: 500px) {
+            .photo-box { width: 45%; height: auto; }
+        }
+
+        /* ===== Corações flutuantes globais ===== */
+        .heart-global {
+            position: fixed;
+            bottom: 0;
+            font-size: 2em;
+            color: #ff1493;
+            pointer-events: none;
+            animation: float linear forwards;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.7);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Página Inicial ===== -->
+    <div class="container">
+        <h1>💞 Nosso Jeito de Amar 💞</h1>
+        <h2>Ana & João</h2>
+        <h3>Comemoramos 9 meses e 7 💖</h3>
+    </div>
+   <!-- ===== Texto de Amor ===== -->
+    <div class="container love-message">
+        <h2>Para a pessoa mais incrível da minha vida...</h2>
+        <p>Amor da minha vida,</p>
+        <p>Eu sei que eu nunca vou conseguir expressar o quanto você significa pra mim da forma certa, mas vou tentar mesmo assim. Eu simplesmente não consigo parar de pensar em você. Desde que você entrou na minha vida, tudo ganhou um sentido que eu nunca imaginava ser possível. Você trouxe uma energia que eu nem sabia que eu precisava, e agora é como se cada dia ao seu lado fosse o melhor de todos.</p>
+        <p>Eu te amo de um jeito que eu nunca amei ninguém, e isso me deixa sem palavras, porque não tem como explicar. Mas eu vou tentar, porque você merece saber. Cada vez que você sorri, meu mundo parece parar, e eu me pego sorrindo sem motivo. Cada conversa nossa, cada mensagem, cada momento juntos, me fazem sentir que encontrei alguém que é a minha outra metade.</p>
+        <p>Sabe aquele tipo de amor que a gente vê em filme? Então, é exatamente o que eu sinto por você, só que é muito mais real e muito mais incrível. E mesmo quando as coisas ficam difíceis ou complicadas, eu tenho certeza que eu só quero enfrentar tudo ao seu lado. Eu te amo tanto que às vezes me dá até medo de não conseguir te mostrar o quanto. Mas eu vou continuar tentando, todos os dias, porque você merece o melhor.</p>
+        <p>Você me faz sentir que posso ser eu mesmo, sem medo de ser julgado. Eu não tenho que esconder nada de você, porque você me aceita do jeitinho que eu sou, e isso é algo raro e precioso. Quando estou contigo, eu me sinto em casa. Eu não sei como aconteceu, mas de repente eu percebi que não quero mais viver sem você.</p>
+        <p>Te amo pela sua forma única de olhar o mundo, pela sua risada que me faz esquecer de tudo ao redor, pelo seu jeito de ser que me encanta a cada dia mais. E eu sei que, mesmo se o tempo passar, eu vou continuar te amando com a mesma intensidade.</p>
+        <p>Eu não posso prometer que vou ser perfeito, mas posso prometer que vou te amar da maneira mais sincera que eu sei. Eu quero que você saiba que a cada dia que passa, meu amor por você só cresce, e eu fico mais grato por ter você na minha vida. Você é meu sonho realizado, e eu vou continuar fazendo tudo o que eu posso para te fazer feliz.</p>
+    </div>
+
+    <!-- ===== Linha do Tempo ===== -->
+    <div class="container timeline">
+        <h1>Linha do Tempo</h1>
+        <div class="timeline-item">1. Pedido de namoro</div>
+        <div class="timeline-item">2. Primeiro passeio juntos</div>
+        <div class="timeline-item">3. Meu aniversário</div>
+        <div class="timeline-item">4. Quando a gente voltou</div>
+        <div class="timeline-item">5. Passeio eu, você e Tarcísio</div>
+        <div class="timeline-item">6. Nossa primeira vez</div>
+        <div class="timeline-item">7. Quando dormimos juntos</div>
+        <div class="timeline-item">8. Passeio à noite (dia do vestido preto)</div>
+        <div class="timeline-item">9. Quando a gente completou 9 meses</div>
+        <div class="timeline-item">10. Quando a gente foi pro Rio</div>
+    </div>
+<!-- ===== Seção Romântica Adolescente ===== -->
+<div class="love-section">
+  <div class="floating-hearts"></div>
+  <div class="floating-boxes"></div>
+
+  <div class="container teen-love">
+    <h2>Para a pessoa que me faz acreditar no amor...</h2>
+    <p>Eu nem sei por onde começar, porque tudo que eu sinto por você é gigante demais pra colocar em palavras. Às vezes sinto que meu coração vai transbordar de tanto amor e felicidade que você me proporciona.</p>
+    <p>Eu te amo de um jeito que parece até que o mundo inteiro para quando estamos juntos. Cada sorriso seu ilumina meus dias, e cada olhar faz meu coração bater mais forte. Não existe nada que eu queira mais do que estar ao seu lado, construindo cada momento juntos.</p>
+    <p>Eu sonho com nosso futuro, com todas as aventuras, risadas e desafios que vamos enfrentar. Imagino uma vida cheia de amor, uma casa cheia de alegria, talvez filhos correndo pela sala, e cada cantinho lembrando o quanto somos felizes juntos.</p>
+    <p>Mesmo quando a vida nos apresenta dificuldades, eu sei que podemos superar tudo juntos. Você me faz querer ser uma pessoa melhor, e eu prometo sempre tentar te fazer feliz da melhor forma que eu puder.</p>
+    <p>Eu não consigo imaginar minha vida sem você. Cada dia contigo é único, cada abraço é reconfortante, e cada palavra sua é música para minha alma. Meu amor por você cresce a cada instante, e nunca vou cansar de mostrar o quanto você significa para mim.</p>
+    <p>Obrigado por ser quem você é, por me aceitar com todos os meus defeitos e virtudes. Eu te amo de um jeito que não cabe em palavras, mas eu continuo tentando, porque você merece sentir o mesmo amor intenso que eu sinto por você.</p>
+  </div>
+</div>
+
+<style>
+.love-section {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at top left, #ffd6ec 0%, #ffbde0 40%, #ffc2f7 100%);
+  padding: 60px 20px;
+  border-radius: 25px;
+  box-shadow: 0 0 25px rgba(255, 105, 180, 0.35);
+}
+
+/* ===== Texto ===== */
+.teen-love {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 182, 193, 0.3);
+  border-radius: 25px;
+  padding: 35px;
+  font-family: 'Dancing Script', cursive;
+  color: #4a004a;
+  line-height: 1.7em;
+  font-size: 1.3em;
+  text-align: justify;
+  box-shadow: 0 0 20px rgba(255, 20, 147, 0.25);
+  backdrop-filter: blur(4px);
+  border: 2px solid rgba(255, 192, 203, 0.4);
+}
+
+.teen-love h2 {
+  color: #ff1493;
+  text-shadow: 0 0 6px rgba(255,255,255,0.8);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* ===== Corações Flutuantes ===== */
+.floating-hearts::before,
+.floating-hearts::after {
+  content: "💖 💕 💞 💓 💗";
+  position: absolute;
+  font-size: 2rem;
+  animation: heartsFloat 15s linear infinite;
+  white-space: nowrap;
+  top: -10%;
+  opacity: 0.7;
+}
+
+@keyframes heartsFloat {
+  from {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(-10vh) translateX(40px);
+    opacity: 0;
+  }
+}
+
+/* ===== Mini Caixas Flutuantes ===== */
+.floating-boxes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+@keyframes floatBox {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+.floating-boxes::before,
+.floating-boxes::after {
+  content: "";
+  position: absolute;
+  width: 45px;
+  height: 25px;
+  background: rgba(255, 192, 203, 0.6);
+  border-radius: 12px;
+  animation: floatBox 18s linear infinite;
+  box-shadow: 0 0 15px rgba(255, 20, 147, 0.4);
+}
+
+.floating-boxes::after {
+  width: 30px;
+  height: 20px;
+  left: 70%;
+  animation-duration: 22s;
+  background: rgba(255, 182, 193, 0.5);
+}
+</style>
+    <!-- ===== Música "Morto por Dentro" ===== -->
+    <div class="container song-lyrics">
+        <h3>Música: Morto por Dentro eu q criei🤓☝️ </h3>
+        <p><strong>Verso 1:</strong></p>
+        <p>Mudanças na minha mente fazem você sorrir<br>
+        A gente briga tanto, nem sei o que vai vir<br>
+        Daqui pra frente sem você, tudo parece cair<br>
+        Você me explica, mas eu nem quero te ouvir</p>
+
+        <p><strong>Verso 2:</strong></p>
+        <p>Briga por coisa inútil, sempre a mesma cena<br>
+        Sinto sua falta, mas você só me condena<br>
+        Você mentindo, eu pagando de culpado<br>
+        Diz que me ama, mas tudo parece errado</p>
+
+        <p><strong>Pré-Refrão:</strong></p>
+        <p>Se for pra explicar, então fala com o coração<br>
+        Cansei de adivinhar, viver nessa contradição</p>
+
+        <p><strong>Refrão:</strong></p>
+        <p>Tô te esperando lá fora, já faz um tempo<br>
+        Preso em você, vivendo um sentimento<br>
+        Digo que tô vivo, mas não tô 100%<br>
+        Falo sorrindo, mas por dentro eu tô morto, lento</p>
+
+        <p><strong>Ponte:</strong></p>
+        <p>Será que cê me ama ou só diz da boca pra fora?<br>
+        Se é pra sofrer assim, então me diz: vale a pena agora?</p>
+
+        <p><strong>Refrão (repetido):</strong></p>
+        <p>Tô te esperando lá fora, já faz um tempo<br>
+        Preso em você, vivendo um sentimento<br>
+        Digo que tô vivo, mas não tô 100%<br>
+        Falo sorrindo, mas por dentro eu tô morto, lento</p>
+    </div>
+<!-- ===== Container do Texto + Mini-Caixas ===== -->
+<div class="container teen-love" style="background: rgba(255,255,255,0.25); border-radius: 20px; padding: 40px; margin: 30px 0; box-shadow: 0 0 25px rgba(255,20,147,0.4); backdrop-filter: blur(3px); color: #3a003a; font-family:'Dancing Script', cursive; font-size:1.25em; line-height:1.6em; position:relative; overflow:hidden;">
+  <h2 style="color:#ff1493; text-shadow:0 0 5px rgba(255,255,255,0.6); margin-bottom:25px;">Para a pessoa que me faz acreditar no amor...</h2>
+  <p>Eu nem sei por onde começar, porque tudo que eu sinto por você é gigante demais pra colocar em palavras. Às vezes sinto que meu coração vai transbordar de tanto amor e felicidade que você me proporciona.</p>
+  <p>Eu te amo de um jeito que parece até que o mundo inteiro para quando estamos juntos. Cada sorriso seu ilumina meus dias, e cada olhar faz meu coração bater mais forte. Não existe nada que eu queira mais do que estar ao seu lado, construindo cada momento juntos.</p>
+  <p>Eu sonho com nosso futuro, com todas as aventuras, risadas e desafios que vamos enfrentar. Imagino uma vida cheia de amor, uma casa cheia de alegria, talvez filhos correndo pela sala, e cada cantinho lembrando o quanto somos felizes juntos.</p>
+  <p>Mesmo quando a vida nos apresenta dificuldades, eu sei que podemos superar tudo juntos. Você me faz querer ser uma pessoa melhor, e eu prometo sempre tentar te fazer feliz da melhor forma que eu puder.</p>
+  <p>Eu não consigo imaginar minha vida sem você. Cada dia contigo é único, cada abraço é reconfortante, e cada palavra sua é música para minha alma. Meu amor por você cresce a cada instante, e nunca vou cansar de mostrar o quanto você significa para mim.</p>
+  <p>Obrigado por ser quem você é, por me aceitar com todos os meus defeitos e virtudes. Eu te amo de um jeito que não cabe em palavras, mas eu continuo tentando, porque você merece sentir o mesmo amor intenso que eu sinto por você.</p>
+
+  <!-- Mini-Caixas de Amor Flutuando -->
+  <div class="mini-poems-container" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;"></div>
+</div>
+
+<style>
+/* Mini-caixas de amor */
+.mini-poem {
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid #ff1493;
+  border-radius: 15px;
+  padding: 10px 15px;
+  position: absolute;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1em;
+  color: #3a003a;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
+  white-space: nowrap;
+  user-select: none;
+  animation: floatMini linear forwards;
+}
+
+@keyframes floatMini {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(-600px) rotate(360deg); opacity: 0; }
+}
+
+/* Corações flutuantes dentro das mini-caixas */
+.heart {
+  position: absolute;
+  font-size: 1em;
+  color: #ff1493;
+  pointer-events: none;
+  animation: floatHeart 3s linear forwards;
+  opacity: 0.8;
+}
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+</style>
+
+<script>
+// Mensagens para as mini-caixas
+const loveTexts = [
+  "Te amo do fundo do meu coração 💖",
+  "Cada dia mais apaixonado por você 💞",
+  "Você é minha razão de sorrir 😊",
+  "Sempre juntos, te amo 😘",
+  "Meu coração é todo seu ❤️",
+  "Você me completa 💗",
+  "Cada momento contigo é único 💘",
+  "Amar você é minha felicidade 💞"
+];
+
+const container = document.querySelector('.mini-poems-container');
+
+// Criar mini-caixas flutuantes
+for (let i = 0; i < loveTexts.length; i++) {
+  const box = document.createElement('div');
+  box.classList.add('mini-poem');
+  box.innerHTML = `<p>${loveTexts[i]}</p>`;
+  
+  // Posição aleatória inicial
+  box.style.left = Math.random() * (container.offsetWidth - 150) + 'px';
+  box.style.top = container.offsetHeight + 'px';
+  
+  // Duração aleatória da animação
+  box.style.animationDuration = (8 + Math.random() * 4) + 's';
+  
+  container.appendChild(box);
+
+  // Criar corações dentro da mini-caixa
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * (box.offsetWidth - 20) + 'px';
+    heart.style.animationDuration = (2 + Math.random() * 2) + 's';
+    box.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+
+  setInterval(createHeart, 400);
+}
+</script>
+
+    <!-- ===== Galeria de Fotos ===== -->
+    <div class="container top-gallery">
+        <h2 style="color:#ff1493; text-shadow:0 0 5px rgba(255,255,255,0.6); margin-bottom:20px;">Nossas Fotos Juntos 💞</h2>
+        <a href="https://i.postimg.cc/xjZk5ZMN/IMG-20251022-WA0003-3.jpg" target="_blank"><div class="photo-box" style="background-image: url('https://i.postimg.cc/xjZk5ZMN/IMG-20251022-WA0003-3.jpg');"></div></a>
+        <a href="https://i.postimg.cc/YqjPKv4H/Screenshot-20251023-215044.png" target="_blank"><div class="photo-box" style="background-image: url('https://i.postimg.cc/YqjPKv4H/Screenshot-20251023-215044.png');"></div></a>
+        <a href="https://i.postimg.cc/qqFjMGN5/Screenshot-20251023-215711.png" target="_blank"><div class="photo-box" style="background-image: url('https://i.postimg.cc/qqFjMGN5/Screenshot-20251023-215711.png');"></div></a>
+        <a href="https://i.postimg.cc/vBHzrKfy/Screenshot-20251023-215652.png" target="_blank"><div class="photo-box" style="background-image: url('https://i.postimg.cc/vBHzrKfy/Screenshot-20251023-215652.png');"></div></a>
+    </div>
+
